@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Clinic Admin Login</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: #102f2d;
+
+            font-family: Arial, sans-serif;
+        }
+
+        .login-box {
+            width: 90%;
+            max-width: 420px;
+
+            background: #ffffff;
+
+            padding: 40px;
+
+            border-radius: 24px;
+
+            box-shadow:
+                0 30px 80px rgba(0,0,0,.25);
+        }
+
+        .logo {
+            color: #b18d4d;
+
+            font-size: 11px;
+            font-weight: 700;
+
+            letter-spacing: 3px;
+
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            margin: 0;
+
+            color: #173b38;
+
+            font-family: Georgia, serif;
+
+            font-size: 34px;
+        }
+
+        .subtitle {
+            color: #68716e;
+
+            font-size: 14px;
+
+            line-height: 1.6;
+
+            margin: 10px 0 30px;
+        }
+
+        label {
+            display: block;
+
+            color: #173b38;
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+
+            padding: 14px 15px;
+
+            border: 1px solid #ddd7ca;
+
+            border-radius: 10px;
+
+            outline: none;
+
+            font-size: 14px;
+
+            margin-bottom: 20px;
+        }
+
+        input:focus {
+            border-color: #b18d4d;
+        }
+
+        button {
+            width: 100%;
+
+            padding: 15px;
+
+            border: none;
+
+            border-radius: 30px;
+
+            background: #173b38;
+
+            color: white;
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0d2927;
+        }
+
+        .error {
+            margin-top: 15px;
+
+            padding: 12px;
+
+            border-radius: 8px;
+
+            background: #f8e7e5;
+
+            color: #a54d45;
+
+            font-size: 13px;
+        }
+
+        .back {
+            display: block;
+
+            text-align: center;
+
+            margin-top: 22px;
+
+            color: #68716e;
+
+            font-size: 12px;
+
+            text-decoration: none;
+        }
+
+    
+/* SDDC premium admin visual system */
+:root{color-scheme:light}*{box-sizing:border-box}body{font-family:'DM Sans',Arial,sans-serif!important;background:#f6f4ee!important;color:#183b36!important;-webkit-font-smoothing:antialiased}header{background:linear-gradient(115deg,#0d302c,#174b43)!important;box-shadow:0 12px 35px rgba(16,47,45,.13)}h1,h2,h3,.page-title,.heading h2{font-family:'Playfair Display',Georgia,serif!important}button,input,select,textarea{font:inherit}button,a,input,select,textarea{transition:all .18s ease}button,.logout,.back-btn,.back-link{min-height:42px}button{background:#123e37!important;border-radius:10px!important}button:hover{background:#1b574c!important;transform:translateY(-1px)}input,select,textarea{border:1px solid #ddd8cc!important;border-radius:10px!important;background:#fff!important;padding:12px 14px!important;max-width:100%}input:focus,select:focus,textarea:focus{outline:none!important;border-color:#b18d4d!important;box-shadow:0 0 0 4px rgba(177,141,77,.13)!important}a{color:#946f35}table{border-collapse:separate!important;border-spacing:0!important}th{background:#153f39!important;letter-spacing:.07em}td{line-height:1.55}tr:hover td{background:#fbf8f0}.container,.login-box{max-width:1180px}.login-box{border:1px solid rgba(197,165,106,.25);box-shadow:0 25px 80px rgba(0,0,0,.22)!important}.profile-card,.record-card,.appointments,.stat-card,.visit-card,.section-card{border:1px solid #e9e3d8!important;box-shadow:0 14px 40px rgba(16,47,45,.055)!important;border-radius:18px!important}label{font-weight:700}img{max-width:100%}@media(max-width:700px){body{padding-left:0;padding-right:0}.container{width:92%!important;margin:25px auto!important}header{gap:12px;flex-wrap:wrap;padding:18px 5%!important}header h1{font-size:20px!important}.heading h2,.page-title{font-size:32px!important}.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}.stat-card{padding:16px!important}.stat-card strong{font-size:28px!important}.appointments{overflow-x:auto}.filters{display:grid!important;grid-template-columns:1fr!important}.filters input,.filters select,.filters button{width:100%;min-width:0!important}.profile-card,.record-card{padding:20px!important}.details-grid{grid-template-columns:1fr!important}.buttons{flex-direction:column}.buttons>*{width:100%;text-align:center}.login-box{padding:28px 22px!important}}
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <div class="login-box">
+
+        <div class="logo">
+            SRI DANWANDHRI CLINIC
+        </div>
+
+        <h1>Clinic Admin</h1>
+
+        <p class="subtitle">
+            Sign in to manage appointments and
+            patient booking requests.
+        </p>
+
+
+        <form method="POST">
+
+            <label for="username">
+                Username
+            </label>
+
+            <input
+                id="username"
+                type="text"
+                name="username"
+                placeholder="Enter username"
+                required
+            >
+
+
+            <label for="password">
+                Password
+            </label>
+
+            <input
+                id="password"
+                type="password"
+                name="password"
+                placeholder="Enter password"
+                required
+            >
+
+
+            <button type="submit">
+                Sign In
+            </button>
+
+        </form>
+
+
+        {% if error %}
+
+        <div class="error">
+            {{ error }}
+        </div>
+
+        {% endif %}
+
+
+        <a href="/" class="back">
+            ← Back to clinic website
+        </a>
+
+    </div>
+
+</body>
+
+</html>

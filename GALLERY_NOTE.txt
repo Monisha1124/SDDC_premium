@@ -1,0 +1,6 @@
+BEFORE & AFTER GALLERY
+
+The previously displayed sample/result has been hidden from the public website.
+The existing gallery record and image files are retained in the database/uploads as a backup and remain available in the admin dashboard. The admin can add new Before and After photos from Admin Dashboard > Before & After Gallery. Newly added items are set to visible by default.
+
+No appointment, review, patient, or visit records were changed.

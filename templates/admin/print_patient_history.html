@@ -1,0 +1,284 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Patient Medical History</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            color: #263532;
+            background: #f4f4f4;
+            margin: 0;
+            padding: 25px;
+        }
+
+        .record-container {
+            max-width: 900px;
+            margin: auto;
+            background: white;
+            padding: 35px;
+        }
+
+        .clinic-header {
+            text-align: center;
+            border-bottom: 2px solid #b18d4d;
+            padding-bottom: 18px;
+            margin-bottom: 25px;
+        }
+
+        .clinic-header h1 {
+            color: #102f2d;
+            margin-bottom: 8px;
+        }
+
+        .clinic-header p {
+            margin: 5px;
+            font-size: 13px;
+        }
+
+        h2 {
+            color: #102f2d;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 8px;
+        }
+
+        .patient-info,
+        .visit-card {
+            border: 1px solid #ddd;
+            padding: 18px;
+            margin-bottom: 20px;
+            border-radius: 7px;
+        }
+
+        .info-row {
+            margin: 9px 0;
+        }
+
+        .info-row strong {
+            display: inline-block;
+            min-width: 150px;
+        }
+
+        .visit-card h3 {
+            color: #92713b;
+            margin-top: 0;
+        }
+
+        .field {
+            margin: 13px 0;
+            line-height: 1.5;
+        }
+
+        .field strong {
+            display: block;
+            color: #102f2d;
+            margin-bottom: 4px;
+        }
+
+        .empty {
+            color: #777;
+            font-style: italic;
+        }
+
+        .print-button {
+            display: block;
+            margin: 25px auto;
+            padding: 12px 25px;
+            background: #102f2d;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .record-container {
+                max-width: 100%;
+                padding: 10px;
+            }
+
+            .print-button {
+                display: none;
+            }
+
+            .visit-card {
+                break-inside: avoid;
+            }.print-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 25px auto;
+}
+
+.print-button,
+.pdf-button {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.print-button {
+    background: #102f2d;
+    color: white;
+}
+
+.pdf-button {
+    background: #b18d4d;
+    color: white;
+}
+
+@media print {
+    .print-actions {
+        display: none !important;
+    }
+}
+        }
+    
+/* SDDC premium admin visual system */
+:root{color-scheme:light}*{box-sizing:border-box}body{font-family:'DM Sans',Arial,sans-serif!important;background:#f6f4ee!important;color:#183b36!important;-webkit-font-smoothing:antialiased}header{background:linear-gradient(115deg,#0d302c,#174b43)!important;box-shadow:0 12px 35px rgba(16,47,45,.13)}h1,h2,h3,.page-title,.heading h2{font-family:'Playfair Display',Georgia,serif!important}button,input,select,textarea{font:inherit}button,a,input,select,textarea{transition:all .18s ease}button,.logout,.back-btn,.back-link{min-height:42px}button{background:#123e37!important;border-radius:10px!important}button:hover{background:#1b574c!important;transform:translateY(-1px)}input,select,textarea{border:1px solid #ddd8cc!important;border-radius:10px!important;background:#fff!important;padding:12px 14px!important;max-width:100%}input:focus,select:focus,textarea:focus{outline:none!important;border-color:#b18d4d!important;box-shadow:0 0 0 4px rgba(177,141,77,.13)!important}a{color:#946f35}table{border-collapse:separate!important;border-spacing:0!important}th{background:#153f39!important;letter-spacing:.07em}td{line-height:1.55}tr:hover td{background:#fbf8f0}.container,.login-box{max-width:1180px}.login-box{border:1px solid rgba(197,165,106,.25);box-shadow:0 25px 80px rgba(0,0,0,.22)!important}.profile-card,.record-card,.appointments,.stat-card,.visit-card,.section-card{border:1px solid #e9e3d8!important;box-shadow:0 14px 40px rgba(16,47,45,.055)!important;border-radius:18px!important}label{font-weight:700}img{max-width:100%}@media(max-width:700px){body{padding-left:0;padding-right:0}.container{width:92%!important;margin:25px auto!important}header{gap:12px;flex-wrap:wrap;padding:18px 5%!important}header h1{font-size:20px!important}.heading h2,.page-title{font-size:32px!important}.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}.stat-card{padding:16px!important}.stat-card strong{font-size:28px!important}.appointments{overflow-x:auto}.filters{display:grid!important;grid-template-columns:1fr!important}.filters input,.filters select,.filters button{width:100%;min-width:0!important}.profile-card,.record-card{padding:20px!important}.details-grid{grid-template-columns:1fr!important}.buttons{flex-direction:column}.buttons>*{width:100%;text-align:center}.login-box{padding:28px 22px!important}}
+
+    </style>
+</head>
+
+<body>
+
+<div class="record-container">
+
+    <div class="clinic-header">
+        <h1>Sri Danwandhri Dental Clinic</h1>
+        <p>Kattupudi Road, Near Police Station, SVM Nagar,</p>
+        <p>Pallikonda, Tamil Nadu - 635809</p>
+        <p>Phone: 9443397205</p>
+        <h2>Complete Patient Medical History</h2>
+    </div>
+
+    <h2>Patient Information</h2>
+
+    <div class="patient-info">
+
+        <div class="info-row">
+            <strong>Patient Name:</strong>
+            {{ patient['patient_name'] or 'Not available' }}
+        </div>
+
+        <div class="info-row">
+            <strong>Phone:</strong>
+            {{ patient['phone'] or 'Not available' }}
+        </div>
+
+        <div class="info-row">
+            <strong>Email:</strong>
+            {{ patient['email'] or 'Not available' }}
+        </div>
+
+        <div class="info-row">
+            <strong>Total Visits:</strong>
+            {{ visits|length }}
+        </div>
+
+    </div>
+
+    <h2>Visit History</h2>
+
+    {% for visit in visits %}
+
+    <div class="visit-card">
+
+        <h3>Visit {{ loop.index }} — {{ visit['appointment_date'] }}</h3>
+
+        <div class="field">
+            <strong>Appointment Time</strong>
+            {{ visit['appointment_time'] or 'Not specified' }}
+        </div>
+
+        <div class="field">
+            <strong>Appointment Status</strong>
+            {{ visit['status'] or 'Not available' }}
+        </div>
+
+        <div class="field">
+            <strong>Patient Concern</strong>
+            {{ visit['concern'] or 'Not provided' }}
+        </div>
+
+        <div class="field">
+            <strong>Dental Concern</strong>
+            {{ visit['dental_concern'] or 'Not provided' }}
+        </div>
+
+        <div class="field">
+            <strong>Doctor's Procedure</strong>
+            {{ visit['doctor_procedure'] or 'Not recorded' }}
+        </div>
+
+        <div class="field">
+            <strong>Medical History</strong>
+            {{ visit['medical_history'] or 'Not recorded' }}
+        </div>
+
+        <div class="field">
+            <strong>Diagnosis</strong>
+            {{ visit['diagnosis'] or 'Not recorded' }}
+        </div>
+
+        <div class="field">
+            <strong>Treatment</strong>
+            {{ visit['treatment'] or 'Not recorded' }}
+        </div>
+
+        <div class="field">
+            <strong>Prescription</strong>
+            {{ visit['prescription'] or 'Not recorded' }}
+        </div>
+
+        <div class="field">
+            <strong>Doctor's Notes</strong>
+            {{ visit['doctor_notes'] or 'Not recorded' }}
+        </div>
+
+        <div class="field">
+            <strong>Patient Message</strong>
+            {{ visit['message'] or 'No message' }}
+        </div>
+
+    </div>
+
+    {% else %}
+
+    <p class="empty">No visit history found.</p>
+
+    {% endfor %}
+
+    <div class="print-actions">
+
+    <button class="print-button" onclick="window.print()">
+        Print Patient History
+    </button>
+
+    <button class="pdf-button" onclick="downloadPDF()">
+        Download Patient History as PDF
+    </button>
+
+</div>
+
+</div>
+<script>
+    function downloadPDF() {
+        window.print();
+    }
+</script>
+</body>
+</html>
